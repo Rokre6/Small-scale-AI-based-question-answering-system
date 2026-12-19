@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+.pytest_cache/
+.coverage
+
+# 虚拟环境
+.venv/
+venv/
+env/
+
+# PyCharm / IDE
+.idea/
+*.iml
+.vscode/
+
+# 临时与输出
+*.log
+*.tmp
+*.bak
