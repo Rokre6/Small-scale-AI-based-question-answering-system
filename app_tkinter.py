@@ -39,9 +39,11 @@ class QAApp:
 
     # ------------------------------------------------------------------ UI
     def _build_ui(self):
+        # 布局要点：固定条（标题 / 输入区 / 工具条 / 状态栏）先 pack 到 TOP/BOTTOM，
+        # 可伸缩的对话区最后 pack 并 expand，保证窗口偏小时输入框不会被挤出可视区域。
         # 顶部标题
         header = tk.Frame(self.root, bg=PRIMARY, height=64)
-        header.pack(fill=tk.X)
+        header.pack(fill=tk.X, side=tk.TOP)
         header.pack_propagate(False)
         tk.Label(header, text="小型人工智能基础问答系统", font=TITLE_FONT,
                  bg=PRIMARY, fg="#FFFFFF").pack(side=tk.LEFT, padx=20)
@@ -52,11 +54,10 @@ class QAApp:
                  font=("Microsoft YaHei", 9), bg=PRIMARY, fg="#D6E4FF").pack(
                      side=tk.RIGHT, padx=20)
 
-        # 对话区
+        # 对话区（先创建控件，最后再 pack 到剩余空间）
         body = tk.Frame(self.root, bg=BG)
-        body.pack(fill=tk.BOTH, expand=True, padx=16, pady=(12, 6))
         self.chat = scrolledtext.ScrolledText(
-            body, wrap=tk.WORD, font=FONT, bg=CARD, fg=TEXT,
+            body, wrap=tk.WORD, font=FONT, bg=CARD, fg=TEXT, height=12,
             relief=tk.FLAT, bd=0, padx=14, pady=12, spacing1=2, spacing3=4,
         )
         self.chat.pack(fill=tk.BOTH, expand=True)
@@ -69,7 +70,7 @@ class QAApp:
 
         # 输入区
         input_bar = tk.Frame(self.root, bg=CARD, relief=tk.FLAT)
-        input_bar.pack(fill=tk.X, padx=16, pady=(0, 6))
+        input_bar.pack(fill=tk.X, side=tk.BOTTOM, padx=16, pady=(0, 6))
         tk.Label(input_bar, text="你的问题：", font=FONT_BOLD, bg=CARD,
                  fg=TEXT).pack(side=tk.LEFT, padx=(12, 6), pady=10)
         self.entry = tk.Entry(input_bar, font=FONT, relief=tk.SOLID, bd=1,
@@ -81,7 +82,7 @@ class QAApp:
 
         # 工具条
         tools = tk.Frame(self.root, bg=BG)
-        tools.pack(fill=tk.X, padx=16, pady=(0, 4))
+        tools.pack(fill=tk.X, side=tk.BOTTOM, padx=16, pady=(0, 4))
         ttk.Button(tools, text="提问记录", command=self.show_history).pack(side=tk.LEFT)
         ttk.Button(tools, text="知识库问题", command=self.show_knowledge).pack(side=tk.LEFT, padx=8)
         ttk.Button(tools, text="清空对话", command=self.clear_chat).pack(side=tk.LEFT)
@@ -90,7 +91,10 @@ class QAApp:
         # 状态栏
         self.status = tk.Label(self.root, text="就绪", anchor=tk.W, font=("Microsoft YaHei", 9),
                                bg=BG, fg=MUTED)
-        self.status.pack(fill=tk.X, padx=18, pady=(0, 8))
+        self.status.pack(fill=tk.X, side=tk.BOTTOM, padx=18, pady=(0, 8))
+
+        # 可伸缩对话区最后 pack：剩余空间给它，固定条始终可见
+        body.pack(fill=tk.BOTH, expand=True, side=tk.TOP, padx=16, pady=(12, 6))
         self.entry.focus_set()
 
     # -------------------------------------------------------------- 输出辅助
