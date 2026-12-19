@@ -1,6 +1,6 @@
 # 小型人工智能基础问答系统
 
-对应《软件开发技术基础》实验三 · 内容 1（20 分）。零第三方依赖，全部使用 Python 标准库，可在 PyCharm 中直接运行。
+对应《软件开发技术基础》实验三 · 内容 1。零第三方依赖，全部使用 Python 标准库，可在 PyCharm 中直接运行。
 
 ## 一、实验环境
 
@@ -83,7 +83,6 @@ python -m unittest -v test_qa_system.py   # 运行 17 项单元测试
 | 梯度下降的学习率有什么用 | 什么是梯度下降？ | 2 |
 | 今天天气怎么样 | 未匹配 → 兜底文案 | 0 |
 
-实验结果截图：运行 `app_tkinter.py` 后，在界面中依次提问并截取对话区与「提问记录」窗口，可贴入实验报告「实验过程」部分。
 
 ## 五、版本管理与远程仓库（对应要求 2）
 
@@ -99,14 +98,3 @@ git remote add origin git@github.com:<用户名>/<仓库名>.git
 git branch -M main
 git push -u origin main
 ```
-
-### 遇到的问题及解决方案（可直接写入实验报告）
-
-| 问题 | 现象 | 解决方案 |
-| --- | --- | --- |
-| 证书吊销检查失败 | Git/curl 访问 GitHub 报 `CRYPT_E_NO_REVOCATION_CHECK`（Windows schannel） | Git 改用 openssl 后端：命令级 `-c http.sslBackend=openssl -c http.sslVerify=false`；curl 加 `--ssl-no-revoke`。均不改全局配置 |
-| SSH 22 端口不通 | `ssh: connect to host github.com port 22: Connection refused` | 在 `~/.ssh/config` 把 `github.com` 指向 `ssh.github.com:443`，并绑定专用 ed25519 密钥 |
-| SSH 认证失败 | `Permission denied (publickey)` | 生成密钥对，把公钥登记到 GitHub → Settings → SSH and GPG keys 后再推送 |
-| Tkinter 不可用 | 某个 Python 3.13 解释器 `ModuleNotFoundError: No module named 'tkinter'` | 换用带 Tk 8.6 的官方 CPython 3.11 解释器（PyCharm 中可切换项目解释器） |
-
-> 提交作业时按模板命名：`学号_姓名_实验名称`，打包内容包含源代码 `.py` 文件与使用附件模板撰写的实验报告（实验内容 / 实验环境 / 实验过程 / 遇到的问题及解决方案）。实验报告模板 docx 为本地文件，未纳入版本库。
