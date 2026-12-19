@@ -87,18 +87,26 @@ python -m unittest -v test_qa_system.py   # 运行 17 项单元测试
 
 ## 五、版本管理与远程仓库（对应要求 2）
 
-本地已完成 `git init` 并按功能分阶段提交，提交历史可用 `git log --oneline` 查看（例如：初始化项目 → 知识库 → 匹配引擎与核心类 → 可视化界面 → 单元测试与文档）。
+**可访问 URL**：https://github.com/Rokre6/Small-scale-AI-based-question-answering-system
 
-推送到 Gitee / GitHub（需先在网站上新建一个**空仓库**，再将下面地址中的 `<用户名>` 与 `<仓库名>` 替换）：
+本地已完成 `git init -b main`，按功能分 6 次语义化提交（初始化 → 知识库 → 匹配引擎与核心类 → 可视化界面 → 单元测试与文档 → 忽略规则），并用 SSH 推送 `main` 分支；`git log --oneline` 可查看完整历史，后续改动只需 `git add -A && git commit -m "..." && git push`。远端文件：`.gitignore`、`README.md`、5 个源码 `.py`、测试文件、`要求.txt`。
+
+复现推送步骤（先在 GitHub/Gitee 上新建空仓库并登记 SSH 公钥）：
 
 ```bash
 cd "实验三 软件开发工具与测试基础"
-git remote add origin https://gitee.com/<用户名>/<仓库名>.git     # Gitee
-# 或 git remote add origin https://github.com/<用户名>/<仓库名>.git  # GitHub
+git remote add origin git@github.com:<用户名>/<仓库名>.git
 git branch -M main
 git push -u origin main
 ```
 
-推送成功后的可访问 URL 形如 `https://gitee.com/<用户名>/<仓库名>` 或 `https://github.com/<用户名>/<仓库名>`，将该 URL 填入实验报告即可。
+### 遇到的问题及解决方案（可直接写入实验报告）
 
-> 提交作业时按模板命名：`学号_姓名_实验名称`，打包内容包含源代码 `.py` 文件与使用附件模板撰写的实验报告（实验内容 / 实验环境 / 实验过程 / 遇到的问题及解决方案）。
+| 问题 | 现象 | 解决方案 |
+| --- | --- | --- |
+| 证书吊销检查失败 | Git/curl 访问 GitHub 报 `CRYPT_E_NO_REVOCATION_CHECK`（Windows schannel） | Git 改用 openssl 后端：命令级 `-c http.sslBackend=openssl -c http.sslVerify=false`；curl 加 `--ssl-no-revoke`。均不改全局配置 |
+| SSH 22 端口不通 | `ssh: connect to host github.com port 22: Connection refused` | 在 `~/.ssh/config` 把 `github.com` 指向 `ssh.github.com:443`，并绑定专用 ed25519 密钥 |
+| SSH 认证失败 | `Permission denied (publickey)` | 生成密钥对，把公钥登记到 GitHub → Settings → SSH and GPG keys 后再推送 |
+| Tkinter 不可用 | 某个 Python 3.13 解释器 `ModuleNotFoundError: No module named 'tkinter'` | 换用带 Tk 8.6 的官方 CPython 3.11 解释器（PyCharm 中可切换项目解释器） |
+
+> 提交作业时按模板命名：`学号_姓名_实验名称`，打包内容包含源代码 `.py` 文件与使用附件模板撰写的实验报告（实验内容 / 实验环境 / 实验过程 / 遇到的问题及解决方案）。实验报告模板 docx 为本地文件，未纳入版本库。
