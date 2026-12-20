@@ -80,7 +80,7 @@ python -m unittest -v test_qa_system.py   # 跑一遍 17 项单元测试
 
 **可访问 URL**：https://github.com/Rokre6/Small-scale-AI-based-question-answering-system
 
-代码是用 Git 管理的。我在本地建好仓库后，没有一次性全提交，而是按做的顺序分成几次交：先初始化，再依次是知识库、匹配引擎和核心类、可视化界面、单元测试和说明文档、最后是忽略规则，这样从提交记录就能看出是一点点做出来的。仓库用的是 GitHub 上的公开仓库，把 `main` 分支推了上去，里面包含 `.gitignore`、`README.md`、5 个源码 `.py`、测试文件和 `要求.txt`。想看历次提交，用 `git log --oneline` 就行；以后改了东西，再 `git add -A`、`git commit`、`git push` 推一次即可。
+代码是用 Git 管理的。我在本地建好仓库后，没有一次性全提交，而是按做的顺序分成几次交：先初始化，再依次是知识库、匹配引擎和核心类、可视化界面、单元测试和说明文档、最后是忽略规则。仓库用的是 GitHub 上的公开仓库，把 `main` 分支推了上去，里面包含 `.gitignore`、`README.md`、5 个源码 `.py`、测试文件。想看历次提交，用 `git log --oneline` 就行；以后改了东西，再 `git add -A`、`git commit`、`git push` 推一次即可。
 
 如果是自己从零复现推送，先在 GitHub 或 Gitee 建一个空仓库、把 SSH 公钥登记好，然后：
 
